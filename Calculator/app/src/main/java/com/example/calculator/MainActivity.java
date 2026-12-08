@@ -5,12 +5,14 @@ import android.view.View;
 
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
-
+import androidx.appcompat.app.AlertDialog;
+import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
 
     EditText firstnumber, secondnumber;
-    Button add, sub, div, mul;
+    Button add, sub, div, mul, history, clear;
     TextView output;
+    static ArrayList<String> historyList = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,6 +24,8 @@ public class MainActivity extends AppCompatActivity {
         sub=findViewById(R.id.sub);
         div=findViewById(R.id.div);
         mul=findViewById(R.id.mul);
+        history=findViewById(R.id.history);
+        clear=findViewById(R.id.clear);
         output=findViewById(R.id.ouput);
 
         add.setOnClickListener(new View.OnClickListener() {
@@ -32,6 +36,7 @@ public class MainActivity extends AppCompatActivity {
                 Double sum=a+b;
                 String c=Double.toString(sum);
                 output.setText(c);
+                historyList.add(a + " + " + b + " = " + sum);
             }
         });
 
@@ -43,6 +48,7 @@ public class MainActivity extends AppCompatActivity {
                 Double sum=a-b;
                 String c=String.valueOf(sum);
                 output.setText(c);
+                historyList.add(a + " - " + b + " = " + sum);
             }
         });
 
@@ -58,6 +64,7 @@ public class MainActivity extends AppCompatActivity {
                     Double sum=a/b;
                     String c=String.valueOf(sum);
                     output.setText(c);
+                    historyList.add(a + " / " + b + " = " + sum);
                 }
             }
         });
@@ -70,6 +77,33 @@ public class MainActivity extends AppCompatActivity {
                 Double sum=a*b;
                 String c=String.valueOf(sum);
                 output.setText(c);
+                historyList.add(a + " * " + b + " = " + sum);
+            }
+        });
+
+        history.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                AlertDialog.Builder ab = new AlertDialog.Builder(MainActivity.this);
+
+                ab.setTitle("Calculation History");
+
+                ab.setItems(historyList.toArray(new String[0]), null);
+
+                ab.setPositiveButton("OK", null);
+
+                ab.show();
+            }
+        });
+
+        clear.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                historyList.clear();
+
+                output.setText("History Cleared");
             }
         });
     }
