@@ -85,15 +85,18 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                AlertDialog.Builder ab = new AlertDialog.Builder(MainActivity.this);
+                String data = "";
 
-                ab.setTitle("Calculation History");
+                for (String item : historyList) {
+                    data = data + item + "\n";
+                }
 
-                ab.setItems(historyList.toArray(new String[0]), null);
-
-                ab.setPositiveButton("OK", null);
-
-                ab.show();
+                if (historyList.isEmpty()) {
+                    output.setText("No History Available");
+                }
+                else {
+                    output.setText(data);
+                }
             }
         });
 
